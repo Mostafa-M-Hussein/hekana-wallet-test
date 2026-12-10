@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import App from '../app/App';
+import { settlements } from '../lib/data';
+
+export function getStaticPaths() {
+  const paths = [
+    { params: { route: undefined } },
+    { params: { route: 'finance' } },
+    { params: { route: 'finance/transactions' } },
+    { params: { route: 'finance/settlements' } },
+    { params: { route: 'finance/settlements/upcoming' } },
+    { params: { route: 'finance/transfers' } },
+    { params: { route: 'finance/invoices' } },
+    { params: { route: 'finance/settings' } },
+    ...settlements.map((settlement) => ({
+      params: { route: `finance/settlements/${settlement.id}` },
+    })),
+  ];
+  return paths;
+}
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f2" />
+    <meta name="description" content="Hekana merchant wallet — financial experience prototype" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>نظرة عامة · Hekana</title>
+  </head>
+  <body>
+    <App client:only="react" />
+  </body>
+</html>
